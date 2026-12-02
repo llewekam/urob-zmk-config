@@ -25,3 +25,8 @@ ZMK_TRI_STATE(window_swapper, bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
 // App tab swapper: Alt+Cmd+Right.
 ZMK_TRI_STATE(tab_swapper, bindings = <&kt_la_gui>, <&kp RIGHT>, <&kt_la_gui>;
               ignored-key-positions = <LB2 LB3 LB4>;)
+
+// Shorter idle window: a mod held soon after a letter resolves as hold.
+// e.g. "o", then hold D + P 120 ms later -> "oP", not "odp". urob: 150.
+&hml { require-prior-idle-ms = <100>; };
+&hmr { require-prior-idle-ms = <100>; };
