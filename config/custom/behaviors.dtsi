@@ -5,6 +5,10 @@
 // Disable urob's combos (symbols live on the Sym layer instead).
 / { /delete-node/ combos; };
 
+// Disable urob's FN + NUM --> SYS rule. It turns Sys off when FN and NUM are
+// not both held, e.g. hold "\" -> Sys on -> rule turns Sys off at once.
+/ { /delete-node/ conditional_layers; };
+
 // Navigation macros - 5x down/up.
 ZMK_MACRO(nav_5_down, bindings = <&kp DOWN &kp DOWN &kp DOWN &kp DOWN &kp DOWN>;
           wait-ms = <5>; tap-ms = <3>;)
